@@ -1,0 +1,37 @@
+# Local/editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+*.tmp
+*.bak
+*.sqlite
+*.sqlite3
+
+# Python and packaging
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.spec
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+config.local.json
+settings.local.json
+
+# Do not commit executable packages here; distribute via Releases after verification.
+*.exe
+*.msi
+*.msix
+*.zip
