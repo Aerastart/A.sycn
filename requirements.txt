@@ -1,0 +1,3 @@
+# GUI and Git sync runtime use Python 3.12 standard library and system Git.
+# PyInstaller is required only for creating a Windows EXE.
+pyinstaller>=6,<8
