@@ -5,9 +5,9 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
-A.sync is a standalone, open-source Windows desktop application for managing local-folder and Git repository synchronization. The independent version has been accepted by the project owner. Source code is available here; a downloadable Windows binary is not yet attached to this repository.
+A.sync is a standalone, open-source Windows desktop application for managing local-folder and Git repository synchronization. Version 1.05 is the final release of the classic standalone desktop line, and has passed the project owner's functional acceptance. Source code is available here; a downloadable Windows binary is not yet attached to this repository.
 
-A.sync 是独立开源的 Windows 同步桌面程序。项目所有者确认独立版已完成验收。本仓库已提供源码；目前尚未在本仓库上传可下载的 Windows 安装包或 EXE。
+A.sync 是独立开源的 Windows 同步桌面程序。v1.05 是经典独立桌面产品线的最终版本，项目所有者确认功能已完成验收。本仓库已提供源码；目前尚未在本仓库上传可下载的 Windows 安装包或 EXE。
 
 ## Features / 功能
 
@@ -48,13 +48,13 @@ The source tree contains the build script, but this public repository does **not
 
 ## Screenshots / 功能截图
 
-Real screenshots of the main workspace, repository management, sync policies and task logs will be added here. / 后续补充主界面、仓库管理、同步策略和任务日志的真实截图。
+Three real screenshots are available for publication: repository management, six sync policy presets, and categorized execution logs. Screenshots must be sanitized to remove local paths, repository names and private file paths before publication. / 已收到仓库管理、六种同步策略和分类执行日志三张真实截图；发布前须遮盖本地路径、仓库名称及私有文件路径。
 
 ## Roadmap / 后续方向
 
-The standalone Windows version is usable independently. A separate, broader A.sync roadmap is integrating file search, organization, batch management and additional synchronization capabilities into a unified Web-based workspace. **Those future modules are not part of this standalone release.**
+**v1.05 concludes the classic desktop line.** The standalone Windows version is usable independently. A separate, broader A.sync roadmap is integrating file search, organization, batch management and additional synchronization capabilities into a unified Web-based workspace. **Those future modules are not part of this standalone release.**
 
-当前独立 Windows 版可单独使用。后续统一 Web 工作台计划整合文件检索、整理、批量管理及更多同步能力，**不属于本次独立版已交付范围**。
+**v1.05 是经典桌面版的最终版本。** 当前独立 Windows 版可单独使用。后续统一 Web 工作台计划整合文件检索、整理、批量管理及更多同步能力，**不属于本次独立版已交付范围**。
 
 ## Contributing / 参与贡献
 
