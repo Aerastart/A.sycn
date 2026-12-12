@@ -1,69 +1,92 @@
 # A.sync
 
-**A.sync v1.05 — Windows GitHub repository synchronization desktop tool**  
-**A.sync v1.05 — Windows GitHub 仓库同步桌面工具**
+### 给中国用户做的 GitHub 文件同步工具
+
+**选仓库 → 选策略 → 点同步。就这么简单。**
+
+不需要记 Git 命令，不用反复手动比较文件。A.sync 把 GitHub 仓库同步变成直观的中文界面操作：需要时点一下就同步，也可以为不同仓库设置自动定时同步。
+
+**A.sync v1.05 · Windows 经典桌面版 · 已完成用户验收 · Apache-2.0 开源**
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
-A.sync is a standalone, open-source Windows desktop application for managing local-folder and Git repository synchronization. Version 1.05 is the final release of the classic standalone desktop line, and has passed the project owner's functional acceptance. Source code is available here; a downloadable Windows binary is not yet attached to this repository.
+> A.sync — GitHub file synchronization made simple for Chinese-speaking users. Choose a repository, select a policy, and click Sync. Scheduled synchronization is also supported while the desktop app is running.
 
-A.sync 是独立开源的 Windows 同步桌面程序。v1.05 是经典独立桌面产品线的最终版本，项目所有者确认功能已完成验收。本仓库已提供源码；目前尚未在本仓库上传可下载的 Windows 安装包或 EXE。
+## 为什么做 A.sync？
 
-## Features / 功能
+对很多用户来说，真正的需求不是学习 Git 命令，而是**把本地文件和 GitHub 仓库同步好**。
 
-- Manage multiple repositories / 管理多个仓库
-- Pull, push and bidirectional sync / 拉取、推送和双向同步
-- Six synchronization presets and custom conflict policies / 六种同步预设及自定义冲突策略
-- Preview planned changes before execution / 执行前预览变更
-- Scheduled preview or synchronization while the GUI is open / GUI 运行期间定时预览或同步
-- Task logs, Chinese/English UI and dark/light themes / 任务日志、中英文界面、深浅主题
-- Generate portable Windows double-click synchronization script bundles / 生成独立双击同步脚本包
+A.sync 优先考虑中文用户的使用习惯：策略用直观的中文名称表示，常用操作集中在一个工作台，支持多个仓库、手动一键同步、定时自动同步，以及生成可以双击运行的独立同步脚本。
 
-**Safety / 安全：** Some presets intentionally overwrite same-path files. Preview first, back up important data, and test with a disposable repository. Deletions are not propagated by default. / 部分策略会覆盖同名文件；请先预览、备份，并在隔离测试仓库中验证。默认不传播删除。
+它不是完整的 Git 开发客户端，而是**专注文件同步的轻量桌面工具**。
 
-## Run from source / 源码运行
+## 三步完成同步
 
-Requirements / 环境：Windows, Python 3.12 with tkinter, Git available in PATH.
+1. **选择仓库**：配置本地目录、GitHub 远端及分支；已有仓库可以直接选择。
+2. **选择策略**：按需求选择云端覆盖本地、本地覆盖云端、安全双向同步等预设。
+3. **点击同步**：需要时可先预览差异，确认后执行；也可启用该仓库的定时任务。
 
-1. Download or clone this repository. / 下载或克隆本仓库。
-2. Open the repository directory. / 进入仓库目录。
-3. Double-click `A.sync.bat` to launch the desktop UI. / 双击 `A.sync.bat` 启动桌面界面。
-4. Add a local Git repository and remote URL, choose a policy, **preview**, then execute. / 添加仓库、设置远端、选择策略，**先预览再执行**。
+> 首次使用、切换覆盖策略或同步重要数据时，建议先点击「预览」。部分策略会覆盖同名文件；默认不传播删除。
 
-Use the system Git credential manager for authentication; **never place a token in a remote URL**. / 使用 Git 凭据管理器认证，不要把 Token 写入远端 URL。
+## 核心功能
 
-## Tests / 测试
+| 功能 | 说明 |
+| --- | --- |
+| **中文优先** | 中文 / English 切换，深色 / 浅色主题 |
+| **多仓库管理** | 在同一工作台保存、切换和管理多个 GitHub 仓库 |
+| **六种一键策略** | 云端覆盖本地、本地覆盖云端、仅拉取云端独有、仅推送本地独有、安全双向同步、双向保留独有 |
+| **自定义同步规则** | 选择 Pull / Push / Both、同名文件覆盖优先级、双方独有文件处理方式 |
+| **手动一键同步** | 选好策略后直接执行，也支持预览差异 |
+| **定时自动同步** | 每个仓库可单独设置定时执行或定时预览；**仅在桌面程序运行期间生效** |
+| **全局操作** | 可预览或同步已保存的多个仓库，各自采用已保存策略 |
+| **分类日志** | 已拉取、已上传、未同步、全部，便于查看执行结果 |
+| **生成双击脚本** | 导出独立脚本包，双击即可按指定策略同步；需要 Windows Python 和 Git |
+
+## 功能截图
+
+已提供三张真实界面截图：仓库连接、策略与脚本、任务输出。截图涉及本地路径及仓库信息，**脱敏后再上传公开仓库**，不使用虚构界面代替真实产品。
+
+## 下载与使用
+
+**目前公开的是完整独立版源码，尚未在本仓库提供 EXE 下载包。**
+
+运行环境：**Windows、Python 3.12（包含 tkinter）、Git（已加入 PATH）**。
+
+1. 下载或克隆本仓库。
+2. 进入源码目录，双击 **`A.sync.bat`**。
+3. 配置本地目录、GitHub 远端与分支，保存仓库。
+4. 选择策略，建议先预览，再执行同步。
+
+GitHub 认证由本机 Git 凭据管理器处理，**不要把 Token 或密码写进远端 URL**。
+
+### 生成独立双击脚本
+
+打开「策略与脚本」→ 选择策略 → 点击「生成双击脚本」→ 选择空目录保存。生成的脚本包可以脱离原工程目录使用，但运行机器仍需要 Python 和 Git。双击脚本会**真实执行同步**，不是预览。
+
+## 版本定位与后续发展
+
+**v1.05 是已验收的经典桌面版本，不是未完成的演示品。** 经典版会保留，未来也可能继续优化；后续更大规模的产品路线将整合文件检索、文件整理、批量管理及更多同步能力，采用新的统一 Web 工作台形态。**这些新功能不属于当前 v1.05。**
+
+## 开发与测试
 
 ```powershell
 py -3 -m unittest discover -p "test_*.py" -v
 ```
 
-To build an EXE on Windows (requires applicable packaging dependencies):
+Windows 构建脚本：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\build-windows.ps1
 ```
 
-The source tree contains the build script, but this public repository does **not** yet contain a published binary. / 仓库包含打包脚本，但尚未发布二进制安装包。
+## English
 
-## Screenshots / 功能截图
+**A.sync v1.05** is an open-source Windows desktop tool focused on easy GitHub file synchronization, designed primarily for Chinese-speaking users. Manage multiple repositories, select one of six synchronization policies, preview changes, run manual or scheduled synchronization, and generate standalone double-click script bundles. Scheduled jobs run only while the GUI remains open. The classic desktop release has passed owner acceptance; future Web-based file management features are separate from this release. Source code is available; no prebuilt EXE has been published in this repository yet.
 
-Three real screenshots are available for publication: repository management, six sync policy presets, and categorized execution logs. Screenshots must be sanitized to remove local paths, repository names and private file paths before publication. / 已收到仓库管理、六种同步策略和分类执行日志三张真实截图；发布前须遮盖本地路径、仓库名称及私有文件路径。
+## 参与贡献与许可证
 
-## Roadmap / 后续方向
+欢迎通过 [Issues](https://github.com/Aerastart/A.sycn.open/issues) 反馈问题，贡献说明见 [CONTRIBUTING.md](CONTRIBUTING.md)，安全报告见 [SECURITY.md](SECURITY.md)。请勿公开令牌、私有仓库内容或敏感日志。
 
-**v1.05 concludes the classic desktop line.** The standalone Windows version is usable independently. A separate, broader A.sync roadmap is integrating file search, organization, batch management and additional synchronization capabilities into a unified Web-based workspace. **Those future modules are not part of this standalone release.**
+Copyright © 2026 A.sync contributors. Licensed under [Apache-2.0](LICENSE). 保留许可证要求的版权及署名声明；开源许可不意味着可以冒充官方品牌。
 
-**v1.05 是经典桌面版的最终版本。** 当前独立 Windows 版可单独使用。后续统一 Web 工作台计划整合文件检索、整理、批量管理及更多同步能力，**不属于本次独立版已交付范围**。
-
-## Contributing / 参与贡献
-
-See [CONTRIBUTING.md](CONTRIBUTING.md). Report issues via [Issues](https://github.com/Aerastart/A.sycn.open/issues). Do not post credentials or private repository content. / 贡献说明见 CONTRIBUTING.md；问题反馈请使用 Issues，勿公开凭据和私有仓库内容。
-
-## License and attribution / 许可证与署名
-
-Copyright © 2026 A.sync contributors. Licensed under the [Apache License, Version 2.0](LICENSE). Preserve required license and attribution notices. The license does not grant rights to impersonate the official project or use its trademarks as an endorsement.
-
-Copyright © 2026 A.sync contributors。采用 [Apache-2.0](LICENSE) 开源许可。请保留依法要求的许可与署名声明；本许可不授予冒充官方项目或以商标暗示官方背书的权利。
-
-**Official source / 官方源码：** https://github.com/Aerastart/A.sycn.open
+**官方开源仓库：** https://github.com/Aerastart/A.sycn.open
