@@ -1,0 +1,5 @@
+# 唯一权威资源登记，按中央 V4.8 维护；仅登记已核验资源。
+# 字段：id, path, project, user, task, creator, created_at, purpose, scope, persistence, references, verified_at, evidence
+repository: Aerastart/A.sycn.open
+status: pending_inventory
+resources: []
